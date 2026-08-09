@@ -1,591 +1,760 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sidi Amadou Bocoum | Data Analyst & Data Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0a0f1a;
-            --bg-card: #111827;
-            --bg-card-hover: #1a2332;
-            --text: #e2e8f0;
-            --text-muted: #8892a4;
-            --accent: #38bdf8;
-            --accent-dim: rgba(56, 189, 248, 0.12);
-            --accent-glow: rgba(56, 189, 248, 0.25);
-            --green: #34d399;
-            --green-dim: rgba(52, 211, 153, 0.12);
-            --orange: #fb923c;
-            --orange-dim: rgba(251, 146, 60, 0.12);
-            --border: rgba(255, 255, 255, 0.06);
-            --radius: 12px;
-            --font-display: 'DM Serif Display', serif;
-            --font-body: 'IBM Plex Sans', sans-serif;
-            --font-mono: 'IBM Plex Mono', monospace;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidi Amadou Bocoum — Data Engineer</title>
+<meta name="description" content="Data Engineer junior. Pipelines temps réel, orchestration, modélisation. Chaque chiffre vient d'une exécution réelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBEDEF;
+  --surface:#FFFFFF;
+  --surface-2:#F4F6F7;
+  --ink:#101820;
+  --ink-2:#4B5866;
+  --ink-3:#7C8894;
+  --rule:#D3D8DC;
+  --rule-strong:#B9C1C7;
+  --signal:#0E6E52;
+  --signal-soft:rgba(14,110,82,.09);
+  --figure:#9C5200;
+  --figure-soft:rgba(156,82,0,.09);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:clamp(1.25rem,5vw,4rem);
+  --maxw:1120px;
+}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  font-size:16px;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
 
-        body {
-            font-family: var(--font-body);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--ink);color:#fff;padding:.7rem 1rem;font-size:.85rem;
+}
+.skip:focus{left:.5rem;top:.5rem}
 
-        /* ── NAV ── */
-        nav {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            padding: 1rem 2rem;
-            backdrop-filter: blur(20px);
-            background: rgba(10, 15, 26, 0.8);
-            border-bottom: 1px solid var(--border);
-        }
-        nav .nav-inner {
-            max-width: 1100px; margin: 0 auto;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        nav .logo {
-            font-family: var(--font-mono); font-weight: 500;
-            font-size: 0.95rem; color: var(--accent); letter-spacing: 0.5px;
-        }
-        nav .nav-links { display: flex; gap: 1.75rem; list-style: none; }
-        nav .nav-links a {
-            color: var(--text-muted); text-decoration: none;
-            font-size: 0.85rem; font-weight: 400; transition: color 0.3s; letter-spacing: 0.3px;
-        }
-        nav .nav-links a:hover { color: var(--accent); }
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
 
-        /* ── HERO ── */
-        .hero {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            padding: 6rem 2rem 4rem; position: relative;
-        }
-        .hero::before {
-            content: ''; position: absolute; inset: 0;
-            background:
-                radial-gradient(ellipse 600px 400px at 20% 50%, rgba(56, 189, 248, 0.06), transparent),
-                radial-gradient(ellipse 500px 300px at 80% 30%, rgba(52, 211, 153, 0.04), transparent);
-            pointer-events: none;
-        }
-        .hero-content { max-width: 800px; text-align: center; position: relative; z-index: 1; }
-        .hero-photo {
-            width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 2rem;
-            overflow: hidden; border: 2px solid var(--accent-dim);
-            box-shadow: 0 0 40px var(--accent-dim);
-        }
-        .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .hero-photo .placeholder {
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
-            display: flex; align-items: center; justify-content: center;
-            font-family: var(--font-display); font-size: 2.5rem; color: var(--accent);
-        }
-        .hero h1 {
-            font-family: var(--font-display); font-size: 3.2rem; font-weight: 400;
-            line-height: 1.15; margin-bottom: 0.75rem; color: #fff;
-        }
-        .hero .subtitle {
-            color: var(--accent); font-weight: 400; letter-spacing: 1.5px;
-            text-transform: uppercase; font-family: var(--font-mono);
-            margin-bottom: 1.5rem; font-size: 0.85rem;
-        }
-        .hero .tagline {
-            font-size: 1.05rem; color: var(--text-muted); max-width: 580px;
-            margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.7;
-        }
-        .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .hero-links a {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.65rem 1.4rem; border-radius: 8px; text-decoration: none;
-            font-size: 0.875rem; font-weight: 500; transition: all 0.3s;
-        }
-        .hero-links .btn-primary { background: var(--accent); color: var(--bg); }
-        .hero-links .btn-primary:hover { box-shadow: 0 0 25px var(--accent-glow); transform: translateY(-1px); }
-        .hero-links .btn-ghost { border: 1px solid var(--border); color: var(--text-muted); background: transparent; }
-        .hero-links .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+/* ── eyebrow / labels ── */
+.eyebrow{
+  font-family:var(--mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+}
 
-        /* ── SECTIONS ── */
-        section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
-        .section-label {
-            font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase;
-            letter-spacing: 2px; color: var(--accent); margin-bottom: 0.75rem;
-        }
-        .section-title {
-            font-family: var(--font-display); font-size: 2rem; color: #fff;
-            margin-bottom: 2.5rem; font-weight: 400;
-        }
+/* ── nav ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(235,237,239,.88);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-in{
+  max-width:var(--maxw);margin:0 auto;padding:.7rem var(--pad);
+  display:flex;align-items:center;gap:1.25rem;
+}
+.brand{
+  font-family:var(--mono);font-weight:700;font-size:.9rem;
+  letter-spacing:.04em;text-decoration:none;
+}
+.brand span{color:var(--signal)}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin-left:auto}
+.nav-links a{
+  font-size:.85rem;color:var(--ink-2);text-decoration:none;
+  padding-bottom:2px;border-bottom:1px solid transparent;transition:.18s;
+}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--signal)}
 
-        /* ── ABOUT ── */
-        .about-text {
-            font-size: 1.05rem; color: var(--text-muted); max-width: 700px;
-            line-height: 1.8; font-weight: 300;
-        }
-        .about-highlights {
-            display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;
-        }
-        .highlight {
-            display: flex; align-items: center; gap: 0.5rem;
-            font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
-        }
-        .highlight .icon { color: var(--accent); font-size: 1rem; }
+.lang{
+  margin-left:auto;display:inline-flex;border:1px solid var(--rule-strong);
+  border-radius:999px;overflow:hidden;background:var(--surface);flex:none;
+}
+.nav-links + .lang{margin-left:0}
+.lang button{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;
+  padding:.32rem .62rem;border:0;background:transparent;color:var(--ink-3);
+  cursor:pointer;transition:.18s;
+}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 
-        /* ── EXPERIENCE ── */
-        .timeline { position: relative; padding-left: 2rem; }
-        .timeline::before {
-            content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px;
-            width: 1px; background: var(--border);
-        }
-        .timeline-item { position: relative; margin-bottom: 2.5rem; }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-dot {
-            position: absolute; left: -2rem; top: 6px;
-            width: 11px; height: 11px; border-radius: 50%;
-            background: var(--bg); border: 2px solid var(--accent);
-        }
-        .timeline-item.secondary .timeline-dot { border-color: var(--text-muted); }
-        .timeline-header {
-            display: flex; justify-content: space-between; align-items: baseline;
-            flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;
-        }
-        .timeline-role { font-size: 1.1rem; font-weight: 600; color: #fff; }
-        .timeline-date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
-        .timeline-company { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.75rem; font-weight: 400; }
-        .timeline-desc { color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; font-weight: 300; }
-        .timeline-desc li {
-            margin-bottom: 0.35rem; list-style: none; padding-left: 1rem; position: relative;
-        }
-        .timeline-desc li::before {
-            content: ''; position: absolute; left: 0; top: 0.55rem;
-            width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
-        }
-        .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; }
-        .timeline-tags span {
-            padding: 0.15rem 0.5rem; background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border); border-radius: 4px;
-            font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted);
-        }
+/* ── hero ── */
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:start}
+.hero h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.7rem,8.5vw,5.4rem);
+  line-height:.95;letter-spacing:-.035em;margin:.9rem 0 0;
+}
+.hero h1 .low{display:block;color:var(--ink-2)}
+.thesis{
+  font-size:clamp(1rem,2.2vw,1.18rem);color:var(--ink-2);
+  max-width:46ch;margin-top:1.5rem;
+}
+.thesis b{color:var(--ink);font-weight:600}
+.avatar{
+  width:112px;height:112px;border-radius:4px;overflow:hidden;
+  border:1px solid var(--rule-strong);background:var(--surface-2);flex:none;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 
-        /* ── SKILLS ── */
-        .skills-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;
-        }
-        .skill-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1.75rem; transition: all 0.3s ease;
-        }
-        .skill-card:hover {
-            background: var(--bg-card-hover); border-color: rgba(56, 189, 248, 0.15);
-            transform: translateY(-2px);
-        }
-        .skill-card h3 {
-            font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; color: #fff;
-            display: flex; align-items: center; gap: 0.6rem;
-        }
-        .skill-card h3 .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .skill-tag {
-            padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem;
-            font-family: var(--font-mono); font-weight: 400;
-        }
-        .tag-blue { background: var(--accent-dim); color: var(--accent); }
-        .tag-green { background: var(--green-dim); color: var(--green); }
-        .tag-orange { background: var(--orange-dim); color: var(--orange); }
+/* ── metric strip: the signature ── */
+.metrics{
+  margin-top:clamp(2.2rem,5vw,3.2rem);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--rule-strong);background:var(--surface);
+}
+.metric{padding:1.1rem 1.2rem;border-right:1px solid var(--rule)}
+.metric:last-child{border-right:0}
+.metric .fig{
+  font-family:var(--mono);font-weight:700;
+  font-size:clamp(1.35rem,3.4vw,1.9rem);
+  letter-spacing:-.03em;color:var(--figure);line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.metric .cap{
+  font-size:.78rem;color:var(--ink-2);margin-top:.35rem;display:block;line-height:1.35;
+}
 
-        /* ── PROJECTS ── */
-        .projects-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem;
-        }
-        .project-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 2rem; transition: all 0.3s ease;
-            position: relative; overflow: hidden;
-        }
-        .project-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-        }
-        .project-card.de::before { background: linear-gradient(90deg, var(--accent), transparent); }
-        .project-card.da::before { background: linear-gradient(90deg, var(--green), transparent); }
-        .project-card:hover {
-            background: var(--bg-card-hover); border-color: rgba(255,255,255,0.1);
-            transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-        .project-badge {
-            display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px;
-            font-size: 0.7rem; font-family: var(--font-mono); font-weight: 500;
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
-        }
-        .badge-de { background: var(--accent-dim); color: var(--accent); }
-        .badge-da { background: var(--green-dim); color: var(--green); }
-        .project-card h3 {
-            font-family: var(--font-display); font-size: 1.35rem; color: #fff;
-            margin-bottom: 0.75rem; font-weight: 400;
-        }
-        .project-card p {
-            color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;
-            margin-bottom: 1.25rem; font-weight: 300;
-        }
-        .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-        .project-stack span {
-            padding: 0.2rem 0.55rem; background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border); border-radius: 4px;
-            font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted);
-        }
-        .project-links { display: flex; gap: 0.75rem; }
-        .project-links a {
-            color: var(--text-muted); text-decoration: none; font-size: 0.825rem;
-            font-weight: 500; transition: color 0.3s; display: inline-flex;
-            align-items: center; gap: 0.35rem;
-        }
-        .project-links a:hover { color: var(--accent); }
-        .project-links a .arrow { transition: transform 0.3s; font-size: 0.9rem; }
-        .project-links a:hover .arrow { transform: translateX(3px); }
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.88rem;font-weight:500;text-decoration:none;
+  padding:.62rem 1.1rem;border:1px solid var(--ink);transition:.18s;
+}
+.btn-solid{background:var(--ink);color:#fff}
+.btn-solid:hover{background:var(--signal);border-color:var(--signal)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn-line:hover{border-color:var(--ink);background:var(--surface)}
 
-        /* ── EDUCATION ── */
-        .education-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;
-        }
-        .edu-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1.75rem; transition: all 0.3s ease;
-        }
-        .edu-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
-        .edu-card .edu-date {
-            font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.5rem;
-        }
-        .edu-card h3 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
-        .edu-card .edu-school { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.5rem; }
-        .edu-card .edu-details { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
-        .cert-badge {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.4rem 0.8rem; background: var(--accent-dim);
-            border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 6px;
-            font-size: 0.8rem; font-family: var(--font-mono); color: var(--accent);
-            margin-top: 1.5rem;
-        }
 
-        /* ── CONTACT ── */
-        .contact-section { text-align: center; padding: 6rem 2rem; }
-        .contact-links {
-            display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;
-        }
-        .contact-links a {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.75rem 1.5rem; border: 1px solid var(--border); border-radius: 8px;
-            color: var(--text-muted); text-decoration: none; font-size: 0.875rem; transition: all 0.3s;
-        }
-        .contact-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+/* ── sections ── */
+.sec{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--rule)}
+.sec-head{margin-bottom:2.2rem}
+.sec-head h2{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.02em;
+  line-height:1.1;margin-top:.5rem;
+}
+.sec-note{color:var(--ink-2);max-width:56ch;margin-top:.7rem;font-size:.95rem}
 
-        /* ── FOOTER ── */
-        footer {
-            text-align: center; padding: 2rem; border-top: 1px solid var(--border);
-            color: var(--text-muted); font-size: 0.8rem; font-family: var(--font-mono);
-        }
+/* ── featured project ── */
+.feat{background:var(--surface);border:1px solid var(--rule-strong)}
+.feat-top{padding:clamp(1.4rem,3.5vw,2.2rem);border-bottom:1px solid var(--rule)}
+.flag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--signal);background:var(--signal-soft);
+  padding:.3rem .6rem;border-radius:999px;
+}
+.feat-top h3{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:-.02em;
+  margin:.85rem 0 .6rem;line-height:1.15;
+}
+.feat-top p{color:var(--ink-2);max-width:62ch;font-size:.96rem}
 
-        /* ── ANIMATIONS ── */
-        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
+/* pipeline chain */
+.chain{
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:0;
+  border-bottom:1px solid var(--rule);background:var(--surface-2);
+}
+.stage{
+  flex:1 1 150px;padding:.95rem 1rem;border-right:1px solid var(--rule);position:relative;
+}
+.stage:last-child{border-right:0}
+.stage .st-lab{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);display:block;
+}
+.stage .st-name{font-weight:600;font-size:.9rem;margin-top:.28rem;display:block}
+.stage .st-sub{font-size:.75rem;color:var(--ink-2);margin-top:.15rem;display:block}
+.stage[data-layer="bronze"]{box-shadow:inset 0 3px 0 #A9743B}
+.stage[data-layer="silver"]{box-shadow:inset 0 3px 0 #8794A0}
+.stage[data-layer="gold"]{box-shadow:inset 0 3px 0 #B8860B}
+.stage[data-layer="src"]{box-shadow:inset 0 3px 0 var(--signal)}
 
-        /* ── RESPONSIVE ── */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .hero .subtitle { font-size: 0.75rem; }
-            nav .nav-links { gap: 1rem; }
-            nav .nav-links a { font-size: 0.8rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr; }
-            .education-grid { grid-template-columns: 1fr; }
-            section { padding: 3.5rem 1.25rem; }
-            .timeline-header { flex-direction: column; }
-        }
-        @media (max-width: 480px) {
-            nav .nav-links { display: none; }
-            .hero h1 { font-size: 1.8rem; }
-            .hero-photo { width: 100px; height: 100px; }
-        }
-    </style>
+.feat-bottom{
+  padding:clamp(1.4rem,3.5vw,2.2rem);
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+}
+.mini-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.mini .fig{
+  font-family:var(--mono);font-weight:700;font-size:1.15rem;
+  color:var(--figure);font-variant-numeric:tabular-nums;
+}
+.mini .cap{font-size:.76rem;color:var(--ink-2);display:block;margin-top:.2rem;line-height:1.35}
+.callout{
+  border-left:2px solid var(--signal);padding-left:1rem;
+  font-size:.88rem;color:var(--ink-2);
+}
+.callout strong{color:var(--ink);font-weight:600;display:block;margin-bottom:.3rem;font-size:.82rem}
+
+.stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.3rem}
+.stack span{
+  font-family:var(--mono);font-size:.7rem;color:var(--ink-2);
+  border:1px solid var(--rule);padding:.22rem .5rem;background:var(--surface);
+}
+.links{display:flex;flex-wrap:wrap;gap:1.3rem;margin-top:1.4rem}
+.links a{
+  font-size:.86rem;font-weight:500;text-decoration:none;color:var(--signal);
+  border-bottom:1px solid var(--signal-soft);padding-bottom:2px;transition:.18s;
+}
+.links a:hover{border-bottom-color:var(--signal)}
+.links a::after{content:" →"}
+
+/* ── project cards ── */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:1.25rem}
+.card{
+  background:var(--surface);border:1px solid var(--rule-strong);
+  padding:1.5rem;display:flex;flex-direction:column;transition:.2s;
+}
+.card:hover{border-color:var(--ink-3);transform:translateY(-2px)}
+.card h3{
+  font-family:var(--display);font-weight:600;font-size:1.18rem;
+  letter-spacing:-.015em;margin:.7rem 0 .55rem;
+}
+.card p{font-size:.9rem;color:var(--ink-2);flex:1}
+.card .mini-metrics{grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.1rem}
+
+/* ── timeline ── */
+.tl{position:relative;padding-left:1.8rem}
+.tl::before{
+  content:"";position:absolute;left:5px;top:.55rem;bottom:.55rem;
+  width:1px;background:var(--rule-strong);
+}
+.tl-item{position:relative;padding-bottom:2.4rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-1.8rem;top:.5rem;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--signal);
+}
+.tl-item.past::before{border-color:var(--rule-strong)}
+.tl-head{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline}
+.tl-role{font-weight:600;font-size:1.02rem}
+.tl-date{
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-3);
+  margin-left:auto;letter-spacing:.02em;
+}
+.tl-org{font-size:.86rem;color:var(--signal);font-weight:500;margin-top:.15rem}
+.tl-list{list-style:none;margin-top:.75rem;display:grid;gap:.42rem}
+.tl-list li{
+  font-size:.9rem;color:var(--ink-2);padding-left:1rem;position:relative;
+}
+.tl-list li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:5px;height:1px;background:var(--rule-strong);
+}
+.tl-list li b{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:.86em}
+
+/* ── skills ── */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.sk{background:var(--surface);padding:1.3rem}
+.sk h3{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:.85rem;
+}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.sk-tags span{
+  font-size:.79rem;padding:.24rem .55rem;background:var(--surface-2);
+  border:1px solid var(--rule);color:var(--ink-2);
+}
+.sk-tags span.key{
+  background:var(--signal-soft);border-color:transparent;
+  color:var(--signal);font-weight:500;
+}
+
+/* ── education ── */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.edu-item{border-top:2px solid var(--ink);padding-top:1rem}
+.edu-item .d{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.03em}
+.edu-item h3{font-size:1rem;font-weight:600;margin:.4rem 0 .2rem;line-height:1.3}
+.edu-item .s{font-size:.85rem;color:var(--signal);font-weight:500}
+.edu-item .x{font-size:.8rem;color:var(--ink-2);margin-top:.5rem}
+.creds{
+  margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem;
+}
+.cred{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;
+  border:1px solid var(--rule-strong);background:var(--surface);padding:.45rem .8rem;
+}
+.cred .tick{color:var(--signal);flex:none}
+.cred em{font-style:normal;color:var(--ink-3);font-size:.75rem;font-family:var(--mono)}
+
+/* ── contact ── */
+.contact{text-align:center;padding-bottom:clamp(3rem,7vw,5rem)}
+.contact h2{font-size:clamp(1.9rem,5vw,3rem)}
+.contact .sec-note{margin:.9rem auto 0}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.8rem}
+.contact-links a{
+  display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;
+  font-size:.88rem;font-weight:500;padding:.62rem 1.1rem;
+  border:1px solid var(--rule-strong);background:var(--surface);transition:.18s;
+}
+.contact-links a:hover{border-color:var(--ink);color:var(--signal)}
+
+footer{
+  border-top:1px solid var(--rule);padding:1.6rem 0;
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-3);
+  display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;
+}
+
+/* ── reveal ── */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ── responsive ── */
+@media (max-width:900px){
+  .feat-bottom{grid-template-columns:1fr;gap:1.5rem}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .edu{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .nav-links + .lang{margin-left:auto}
+  .hero-grid{grid-template-columns:1fr}
+  .avatar{width:84px;height:84px;order:-1}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric{border-bottom:1px solid var(--rule)}
+  .metric:nth-child(2n){border-right:0}
+  .metric:nth-child(n+3){border-bottom:0}
+  .stage{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--rule)}
+  .stage:last-child{border-bottom:0}
+  .tl-date{margin-left:0;width:100%}
+}
+@media (max-width:520px){
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 
-    <!-- NAV -->
-    <nav>
-        <div class="nav-inner">
-            <span class="logo">sidi_</span>
-            <ul class="nav-links">
-                <li><a href="#about">À propos</a></li>
-                <li><a href="#experience">Expérience</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#education">Formation</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">bocoum<span>.</span>data</a>
+    <ul class="nav-links">
+      <li><a href="#work" data-fr="Projets" data-en="Work">Projets</a></li>
+      <li><a href="#xp" data-fr="Expérience" data-en="Experience">Expérience</a></li>
+      <li><a href="#stack" data-fr="Stack" data-en="Stack">Stack</a></li>
+      <li><a href="#edu" data-fr="Formation" data-en="Education">Formation</a></li>
+      <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ══ HERO ══ -->
+<section class="hero wrap" id="top">
+  <div class="hero-grid rv">
+    <div>
+      <p class="eyebrow" data-fr="Data Engineer, Paris, disponible" data-en="Data Engineer, Paris, available">Data Engineer, Paris, disponible</p>
+      <h1>Sidi Amadou<span class="low">Bocoum</span></h1>
+      <p class="thesis"
+         data-fr="Je construis des pipelines qui tiennent en production : ingestion temps réel, orchestration, tests qualité. <b>Chaque chiffre de cette page vient d'une exécution réelle</b>, pas d'une estimation."
+         data-en="I build pipelines that hold up in production: real-time ingestion, orchestration, quality tests. <b>Every number on this page comes from an actual run</b>, not an estimate.">
+        Je construis des pipelines qui tiennent en production : ingestion temps réel, orchestration, tests qualité. <b>Chaque chiffre de cette page vient d'une exécution réelle</b>, pas d'une estimation.
+      </p>
+    </div>
+    <div class="avatar">
+      <img src="Photo_pro.jpeg" alt="Sidi Amadou Bocoum">
+    </div>
+  </div>
+
+  <div class="metrics rv">
+    <div class="metric">
+      <span class="fig">95 M</span>
+      <span class="cap" data-fr="lignes ingérées sur GCP" data-en="rows ingested on GCP">lignes ingérées sur GCP</span>
+    </div>
+    <div class="metric">
+      <span class="fig">9 M</span>
+      <span class="cap" data-fr="transactions modélisées en dbt" data-en="transactions modelled in dbt">transactions modélisées en dbt</span>
+    </div>
+    <div class="metric">
+      <span class="fig">60:1</span>
+      <span class="cap" data-fr="compaction de fichiers par heure" data-en="hourly file compaction ratio">compaction de fichiers par heure</span>
+    </div>
+    <div class="metric">
+      <span class="fig">1 115</span>
+      <span class="cap" data-fr="offres d'emploi analysées" data-en="job postings analysed">offres d'emploi analysées</span>
+    </div>
+  </div>
+
+  <div class="actions rv">
+    <a class="btn btn-solid" href="#work" data-fr="Voir les projets" data-en="See the work">Voir les projets</a>
+    <a class="btn btn-line" href="CV_Sidi_Bocoum_DA.pdf" target="_blank" data-fr="Télécharger le CV" data-en="Download CV">Télécharger le CV</a>
+    <a class="btn btn-line" href="https://github.com/Sidi4PF" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a class="btn btn-line" href="mailto:sidi.bocoum02@gmail.com" data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+  </div>
+</section>
+
+<!-- ══ WORK ══ -->
+<section class="sec wrap" id="work">
+  <div class="sec-head rv">
+    <p class="eyebrow" data-fr="Projets" data-en="Selected work">Projets</p>
+    <h2 data-fr="Ce que j'ai construit" data-en="What I have built">Ce que j'ai construit</h2>
+    <p class="sec-note"
+       data-fr="Trois projets, chacun avec son dépôt et ses chiffres. Le premier est celui qui m'a le plus appris."
+       data-en="Three projects, each with its repository and its numbers. The first one taught me the most.">
+      Trois projets, chacun avec son dépôt et ses chiffres. Le premier est celui qui m'a le plus appris.
+    </p>
+  </div>
+
+  <!-- Featured -->
+  <article class="feat rv">
+    <div class="feat-top">
+      <span class="flag" data-fr="Projet phare" data-en="Flagship">Projet phare</span>
+      <h3>crypto-realtime-pipeline</h3>
+      <p data-fr="Une plateforme de données temps réel de bout en bout. Les trades Binance arrivent par websocket, transitent par Redpanda, sont agrégés en bougies OHLC par Spark Structured Streaming, stockés en Parquet partitionné sur S3, orchestrés par Dagster et servis par un dashboard Streamlit. L'infrastructure AWS est provisionnée par Terraform."
+         data-en="An end-to-end real-time data platform. Binance trades arrive over websocket, flow through Redpanda, are aggregated into OHLC candles by Spark Structured Streaming, stored as partitioned Parquet on S3, orchestrated by Dagster and served through a Streamlit dashboard. AWS infrastructure is provisioned with Terraform.">
+        Une plateforme de données temps réel de bout en bout. Les trades Binance arrivent par websocket, transitent par Redpanda, sont agrégés en bougies OHLC par Spark Structured Streaming, stockés en Parquet partitionné sur S3, orchestrés par Dagster et servis par un dashboard Streamlit. L'infrastructure AWS est provisionnée par Terraform.
+      </p>
+    </div>
+
+    <div class="chain">
+      <div class="stage" data-layer="src">
+        <span class="st-lab" data-fr="Source" data-en="Source">Source</span>
+        <span class="st-name">Binance WS</span>
+        <span class="st-sub" data-fr="3 paires, temps réel" data-en="3 pairs, real time">3 paires, temps réel</span>
+      </div>
+      <div class="stage" data-layer="src">
+        <span class="st-lab" data-fr="Transport" data-en="Transport">Transport</span>
+        <span class="st-name">Redpanda</span>
+        <span class="st-sub" data-fr="3 partitions dédiées" data-en="3 dedicated partitions">3 partitions dédiées</span>
+      </div>
+      <div class="stage" data-layer="bronze">
+        <span class="st-lab">Bronze</span>
+        <span class="st-name">Spark → S3</span>
+        <span class="st-sub" data-fr="trades bruts archivés" data-en="raw trades archived">trades bruts archivés</span>
+      </div>
+      <div class="stage" data-layer="silver">
+        <span class="st-lab">Silver</span>
+        <span class="st-name">OHLC 1 min</span>
+        <span class="st-sub" data-fr="watermark 10 s, append" data-en="10s watermark, append">watermark 10 s, append</span>
+      </div>
+      <div class="stage" data-layer="gold">
+        <span class="st-lab">Gold</span>
+        <span class="st-name">Dagster</span>
+        <span class="st-sub" data-fr="rollups 5 m / 15 m / 1 h" data-en="5m / 15m / 1h rollups">rollups 5 m / 15 m / 1 h</span>
+      </div>
+    </div>
+
+    <div class="feat-bottom">
+      <div>
+        <div class="mini-metrics">
+          <div class="mini">
+            <span class="fig">180 → 3</span>
+            <span class="cap" data-fr="fichiers par heure après compaction" data-en="files per hour after compaction">fichiers par heure après compaction</span>
+          </div>
+          <div class="mini">
+            <span class="fig">10 s</span>
+            <span class="cap" data-fr="watermark, calibré sur le lag mesuré" data-en="watermark, calibrated on measured lag">watermark, calibré sur le lag mesuré</span>
+          </div>
+          <div class="mini">
+            <span class="fig">3</span>
+            <span class="cap" data-fr="jobs Spark isolés, un par garantie" data-en="isolated Spark jobs, one per guarantee">jobs Spark isolés, un par garantie</span>
+          </div>
+          <div class="mini">
+            <span class="fig">4</span>
+            <span class="cap" data-fr="jobs CI : lint, tests, Terraform, build" data-en="CI jobs: lint, tests, Terraform, build">jobs CI : lint, tests, Terraform, build</span>
+          </div>
         </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content fade-up">
-            <div class="hero-photo">
-                <img src="Photo_pro.jpeg" alt="Sidi Amadou Bocoum">
-                <div class="placeholder">S</div>
-            </div>
-            <p class="subtitle">Data Analyst & Data Engineer</p>
-            <h1>Sidi Amadou Bocoum</h1>
-            <p class="tagline">
-                Je construis des pipelines de données robustes et des dashboards qui transforment la donnée brute en décisions claires. Diplômé ingénieur EFREI Paris, certifié Azure AZ-900.
-            </p>
-            <div class="hero-links">
-                <a href="#projects" class="btn-primary">Voir mes projets</a>
-                <a href="https://github.com/Sidi4PF" target="_blank" class="btn-ghost">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-            </div>
+        <div class="stack">
+          <span>PySpark</span><span>Redpanda</span><span>Dagster</span><span>Terraform</span>
+          <span>DuckDB</span><span>AWS S3</span><span>Docker</span><span>GitHub Actions</span><span>Streamlit</span>
         </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-        <div class="fade-up">
-            <p class="section-label">01 / À propos</p>
-            <h2 class="section-title">Profil</h2>
-            <p class="about-text">
-                Data Analyst et Data Engineer junior, je couvre l'ensemble de la chaîne de la donnée : de l'ingestion et la transformation jusqu'à la visualisation et l'analyse. Mon approche combine la rigueur du data engineering (pipelines ELT, modélisation dimensionnelle, tests qualité) avec la clarté du data analytics (dashboards, KPIs, storytelling). Expérience en environnement cloud GCP et Snowflake sur des volumes massifs (95M+ lignes).
-            </p>
-            <div class="about-highlights">
-                <span class="highlight"><span class="icon">&#9670;</span> Français natif</span>
-                <span class="highlight"><span class="icon">&#9670;</span> Anglais C2 (TOEIC 970)</span>
-                <span class="highlight"><span class="icon">&#9670;</span> Paris, France</span>
-            </div>
+      </div>
+      <div>
+        <div class="callout">
+          <strong data-fr="Le bug qui m'a le plus appris" data-en="The bug that taught me the most">Le bug qui m'a le plus appris</strong>
+          <span data-fr="Une requête Spark avec état commitait des batches vides sans lever la moindre erreur, pendant qu'une requête sans état écrivait normalement sur la même destination. La cause n'était ni le watermark ni les offsets Kafka, mais le sink Parquet streaming, dont le journal transactionnel ne survit pas au contact d'un opérateur avec état quand la cible est S3. Le README raconte le diagnostic complet, fausses pistes comprises."
+                data-en="A stateful Spark query kept committing empty batches without raising a single error, while a stateless query wrote normally to the same destination. The cause was neither the watermark nor the Kafka offsets, but the streaming Parquet sink, whose transactional log does not survive contact with a stateful operator when the target is S3. The README walks through the full diagnosis, dead ends included.">
+            Une requête Spark avec état commitait des batches vides sans lever la moindre erreur, pendant qu'une requête sans état écrivait normalement sur la même destination. La cause n'était ni le watermark ni les offsets Kafka, mais le sink Parquet streaming, dont le journal transactionnel ne survit pas au contact d'un opérateur avec état quand la cible est S3. Le README raconte le diagnostic complet, fausses pistes comprises.
+          </span>
         </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-        <div class="fade-up">
-            <p class="section-label">02 / Expérience</p>
-            <h2 class="section-title">Parcours professionnel</h2>
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-header">
-                        <span class="timeline-role">Data Analyst / BI & Data Engineer</span>
-                        <span class="timeline-date">Mars 2025 - Sept. 2025</span>
-                    </div>
-                    <div class="timeline-company">Veolia - Aubervilliers, France</div>
-                    <ul class="timeline-desc">
-                        <li>Développement de pipelines de données avec Python et Apache Beam sur Google Cloud Platform</li>
-                        <li>Ingestion, nettoyage et intégration de plus de 95 millions de lignes dans BigQuery</li>
-                        <li>Analyse de données environnementales (micropolluants) : structuration et contrôles qualité</li>
-                        <li>Conception d'un dashboard Looker Studio interactif pour le suivi des indicateurs micropolluants, utilisé par plusieurs équipes métier</li>
-                        <li>Définition et calcul de KPIs actionnables en lien direct avec les besoins terrain</li>
-                    </ul>
-                    <div class="timeline-tags">
-                        <span>Python</span><span>Apache Beam</span><span>GCP</span>
-                        <span>BigQuery</span><span>Looker Studio</span><span>Dataflow</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item secondary">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-header">
-                        <span class="timeline-role">Software Engineer</span>
-                        <span class="timeline-date">Nov. 2024 - Mars 2025</span>
-                    </div>
-                    <div class="timeline-company">WeAreMush - Paris, France</div>
-                    <ul class="timeline-desc">
-                        <li>Implémentation d'un chatbot RAG basé sur OpenAI pour une communauté sur la transition écologique (800+ membres)</li>
-                        <li>Développement et optimisation du backend (APIs REST et traitement des requêtes)</li>
-                        <li>Conception d'une interface utilisateur interactive en React</li>
-                    </ul>
-                    <div class="timeline-tags">
-                        <span>Python</span><span>OpenAI</span><span>React</span><span>API REST</span>
-                    </div>
-                </div>
-
-            </div>
+        <div class="links">
+          <a href="https://github.com/Sidi4PF/crypto-realtime-pipeline" target="_blank" rel="noopener" data-fr="Code et README" data-en="Code and README">Code et README</a>
+          <a href="https://github.com/Sidi4PF/crypto-realtime-pipeline#demo" target="_blank" rel="noopener" data-fr="Démo animée" data-en="Animated demo">Démo animée</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </article>
 
-    <!-- SKILLS -->
-    <section id="skills">
-        <div class="fade-up">
-            <p class="section-label">03 / Compétences</p>
-            <h2 class="section-title">Stack technique</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--accent)"></span>Langages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-blue">Python</span>
-                        <span class="skill-tag tag-blue">SQL</span>
-                        <span class="skill-tag tag-blue">DAX</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--green)"></span>Cloud & Platforms</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-green">GCP</span>
-                        <span class="skill-tag tag-green">BigQuery</span>
-                        <span class="skill-tag tag-green">Snowflake</span>
-                        <span class="skill-tag tag-green">DuckDB</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--orange)"></span>Data Engineering</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-orange">dbt Core</span>
-                        <span class="skill-tag tag-orange">Apache Beam</span>
-                        <span class="skill-tag tag-orange">ETL / ELT</span>
-                        <span class="skill-tag tag-orange">Dataflow</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--accent)"></span>Visualisation & BI</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-blue">Power BI</span>
-                        <span class="skill-tag tag-blue">Looker Studio</span>
-                        <span class="skill-tag tag-blue">Streamlit</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--green)"></span>DevOps & Outils</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-green">Git</span>
-                        <span class="skill-tag tag-green">Docker</span>
-                        <span class="skill-tag tag-green">Linux</span>
-                        <span class="skill-tag tag-green">Excel</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <h3><span class="dot" style="background: var(--orange)"></span>Certification</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag tag-orange">Azure Fundamentals (AZ-900)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- Other projects -->
+  <div class="cards rv">
+    <article class="card">
+      <span class="eyebrow" data-fr="Pipeline ELT" data-en="ELT pipeline">Pipeline ELT</span>
+      <h3>DVF Real Estate Analytics</h3>
+      <p data-fr="Transactions immobilières françaises de 2020 à 2023, ingérées en Python vers Snowflake puis modélisées en trois couches dbt Core. Déduplication par ROW_NUMBER sur identifiant de mutation, filtrage résidentiel, bornes de prix au m². Dashboard Streamlit en production."
+         data-en="French property transactions from 2020 to 2023, ingested with Python into Snowflake then modelled across three dbt Core layers. ROW_NUMBER deduplication on the mutation id, residential-only filtering, price per square metre bounds. Streamlit dashboard in production.">
+        Transactions immobilières françaises de 2020 à 2023, ingérées en Python vers Snowflake puis modélisées en trois couches dbt Core. Déduplication par ROW_NUMBER sur identifiant de mutation, filtrage résidentiel, bornes de prix au m². Dashboard Streamlit en production.
+      </p>
+      <div class="mini-metrics">
+        <div class="mini"><span class="fig">9 M+</span><span class="cap" data-fr="transactions traitées" data-en="transactions processed">transactions traitées</span></div>
+        <div class="mini"><span class="fig">9</span><span class="cap" data-fr="tests qualité automatisés" data-en="automated quality tests">tests qualité automatisés</span></div>
+      </div>
+      <div class="stack">
+        <span>Python</span><span>Snowflake</span><span>dbt Core</span><span>SQL</span><span>Streamlit</span>
+      </div>
+      <div class="links">
+        <a href="https://github.com/Sidi4PF/projet_dvf" target="_blank" rel="noopener" data-fr="Code source" data-en="Source code">Code source</a>
+        <a href="https://projetdvf.streamlit.app" target="_blank" rel="noopener" data-fr="Démo live" data-en="Live demo">Démo live</a>
+      </div>
+    </article>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-        <div class="fade-up">
-            <p class="section-label">04 / Projets</p>
-            <h2 class="section-title">Portfolio</h2>
-            <div class="projects-grid">
+    <article class="card">
+      <span class="eyebrow" data-fr="Analyse & BI" data-en="Analytics & BI">Analyse &amp; BI</span>
+      <h3>FR Tech Jobs Observatory</h3>
+      <p data-fr="Offres tech collectées via l'API France Travail avec OAuth2 et pagination, modélisées en star schema sous DuckDB. Extraction de plus de 30 compétences par offre, puis restitution Power BI : SQL domine à 81 %, le distanciel se paie 11 % de plus, cartographie via Azure Maps."
+         data-en="Tech job postings collected through the France Travail API with OAuth2 and pagination, modelled as a star schema in DuckDB. Over 30 skills extracted per posting, then surfaced in Power BI: SQL leads at 81%, remote roles pay 11% more, mapped with Azure Maps.">
+        Offres tech collectées via l'API France Travail avec OAuth2 et pagination, modélisées en star schema sous DuckDB. Extraction de plus de 30 compétences par offre, puis restitution Power BI : SQL domine à 81 %, le distanciel se paie 11 % de plus, cartographie via Azure Maps.
+      </p>
+      <div class="mini-metrics">
+        <div class="mini"><span class="fig">1 115</span><span class="cap" data-fr="offres analysées" data-en="postings analysed">offres analysées</span></div>
+        <div class="mini"><span class="fig">+11 %</span><span class="cap" data-fr="prime au distanciel mesurée" data-en="measured remote premium">prime au distanciel mesurée</span></div>
+      </div>
+      <div class="stack">
+        <span>Python</span><span>DuckDB</span><span>SQL</span><span>Power BI</span><span>DAX</span>
+      </div>
+      <div class="links">
+        <a href="https://github.com/Sidi4PF/fr-tech-jobs-observatory" target="_blank" rel="noopener" data-fr="Code source" data-en="Source code">Code source</a>
+      </div>
+    </article>
+  </div>
+</section>
 
-                <div class="project-card de">
-                    <span class="project-badge badge-de">Data Engineering</span>
-                    <h3>DVF Real Estate Analytics</h3>
-                    <p>
-                        Pipeline ELT analysant 9M+ transactions immobilières françaises (2020-2023). Ingestion Python vers Snowflake, modélisation dbt Core en 3 couches (RAW/STAGING/MARTS), déduplication par ROW_NUMBER sur identifiant de mutation, 9 tests qualité automatisés. Dashboard Streamlit déployé en production.
-                    </p>
-                    <div class="project-stack">
-                        <span>Python</span><span>Snowflake</span><span>dbt Core</span>
-                        <span>SQL</span><span>Streamlit</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sidi4PF/projet_dvf" target="_blank">Code source <span class="arrow">&rarr;</span></a>
-                        <a href="https://projetdvf.streamlit.app" target="_blank">Demo live <span class="arrow">&rarr;</span></a>
-                    </div>
-                </div>
+<!-- ══ EXPERIENCE ══ -->
+<section class="sec wrap" id="xp">
+  <div class="sec-head rv">
+    <p class="eyebrow" data-fr="Expérience" data-en="Experience">Expérience</p>
+    <h2 data-fr="Parcours professionnel" data-en="Professional track record">Parcours professionnel</h2>
+  </div>
 
-                <div class="project-card da">
-                    <span class="project-badge badge-da">Data Analytics</span>
-                    <h3>FR Tech Jobs Observatory</h3>
-                    <p>
-                        Analyse de 1 115 offres tech via API France Travail (OAuth2, pagination). Star schema sous DuckDB (fact_offers, fact_offer_skills), extraction de 30+ compétences par offre. Dashboard Power BI 2 pages : SQL dominant (81%), remote premium +11% (40k vs 36k), cartographie Azure Maps.
-                    </p>
-                    <div class="project-stack">
-                        <span>Python</span><span>DuckDB</span><span>SQL</span>
-                        <span>Power BI</span><span>DAX</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Sidi4PF/fr-tech-jobs-observatory" target="_blank">Code source <span class="arrow">&rarr;</span></a>
-                    </div>
-                </div>
+  <div class="tl rv">
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="tl-role" data-fr="Data Engineer / BI" data-en="Data Engineer / BI">Data Engineer / BI</span>
+        <span class="tl-date" data-fr="Mars — Sept. 2025" data-en="Mar — Sep 2025">Mars — Sept. 2025</span>
+      </div>
+      <div class="tl-org">Veolia — Aubervilliers, France</div>
+      <ul class="tl-list">
+        <li data-fr="Pipelines Python et Apache Beam sur Dataflow, ingestion de <b>95 M+</b> lignes dans BigQuery" data-en="Python and Apache Beam pipelines on Dataflow, ingesting <b>95 M+</b> rows into BigQuery">Pipelines Python et Apache Beam sur Dataflow, ingestion de <b>95 M+</b> lignes dans BigQuery</li>
+        <li data-fr="Structuration et contrôles qualité sur des données environnementales de micropolluants" data-en="Structuring and quality control on environmental micropollutant data">Structuration et contrôles qualité sur des données environnementales de micropolluants</li>
+        <li data-fr="Dashboard Looker Studio utilisé par plusieurs équipes métier pour le suivi des indicateurs" data-en="Looker Studio dashboard used by several business teams to track indicators">Dashboard Looker Studio utilisé par plusieurs équipes métier pour le suivi des indicateurs</li>
+        <li data-fr="Définition des KPIs en lien direct avec les besoins terrain" data-en="KPI definition driven directly by field requirements">Définition des KPIs en lien direct avec les besoins terrain</li>
+      </ul>
+    </div>
 
-            </div>
-        </div>
-    </section>
+    <div class="tl-item past">
+      <div class="tl-head">
+        <span class="tl-role" data-fr="Software Engineer" data-en="Software Engineer">Software Engineer</span>
+        <span class="tl-date" data-fr="Nov. 2024 — Mars 2025" data-en="Nov 2024 — Mar 2025">Nov. 2024 — Mars 2025</span>
+      </div>
+      <div class="tl-org">WeAreMush — Paris, France</div>
+      <ul class="tl-list">
+        <li data-fr="Chatbot RAG basé sur OpenAI pour une communauté de <b>800+</b> membres sur la transition écologique" data-en="OpenAI-based RAG chatbot for an <b>800+</b> member community on ecological transition">Chatbot RAG basé sur OpenAI pour une communauté de <b>800+</b> membres sur la transition écologique</li>
+        <li data-fr="Backend Python : APIs REST et optimisation du traitement des requêtes" data-en="Python backend: REST APIs and query processing optimisation">Backend Python : APIs REST et optimisation du traitement des requêtes</li>
+        <li data-fr="Interface utilisateur en React" data-en="React user interface">Interface utilisateur en React</li>
+      </ul>
+    </div>
 
-    <!-- EDUCATION -->
-    <section id="education">
-        <div class="fade-up">
-            <p class="section-label">05 / Formation</p>
-            <h2 class="section-title">Diplômes</h2>
-            <div class="education-grid">
-                <div class="edu-card">
-                    <div class="edu-date">2022 - 2025</div>
-                    <h3>Diplôme d'ingénieur en Data Science</h3>
-                    <div class="edu-school">EFREI Paris, Villejuif</div>
-                    <div class="edu-details">Data Engineering, Machine Learning, Big Data Frameworks, Cloud Computing, Web Services & APIs, SQL & NoSQL</div>
-                </div>
-                <div class="edu-card">
-                    <div class="edu-date">Janv. 2023 - Mai 2023</div>
-                    <h3>Programme d'échange</h3>
-                    <div class="edu-school">Asia Pacific University, Kuala Lumpur</div>
-                    <div class="edu-details">Networks, Operating Systems, Advanced Web Programming, Computer Architecture</div>
-                </div>
-                <div class="edu-card">
-                    <div class="edu-date">2020 - 2022</div>
-                    <h3>Cycle préparatoire intégré</h3>
-                    <div class="edu-school">EFREI Paris, Villejuif</div>
-                    <div class="edu-details">Mathématiques, Informatique, Sciences de l'ingénieur</div>
-                </div>
-            </div>
-            <div class="cert-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                Azure Fundamentals (AZ-900) - 2024
-            </div>
-        </div>
-    </section>
+    <div class="tl-item past">
+      <div class="tl-head">
+        <span class="tl-role" data-fr="Stage de recherche, Machine Learning" data-en="Research intern, Machine Learning">Stage de recherche, Machine Learning</span>
+        <span class="tl-date" data-fr="Nov. 2023 — Mars 2024" data-en="Nov 2023 — Mar 2024">Nov. 2023 — Mars 2024</span>
+      </div>
+      <div class="tl-org">Mines Paris — Centre de Recherche en Informatique</div>
+      <ul class="tl-list">
+        <li data-fr="Travaux de recherche appliquée en apprentissage automatique, encadrés par Claude Tadonki" data-en="Applied machine learning research, supervised by Claude Tadonki">Travaux de recherche appliquée en apprentissage automatique, encadrés par Claude Tadonki</li>
+        <li data-fr="Expérimentation, évaluation de modèles et restitution scientifique" data-en="Experimentation, model evaluation and scientific reporting">Expérimentation, évaluation de modèles et restitution scientifique</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact-section">
-        <div class="fade-up">
-            <p class="section-label">06 / Contact</p>
-            <h2 class="section-title">Échangeons</h2>
-            <p style="color: var(--text-muted); max-width: 450px; margin: 0 auto; font-weight: 300;">
-                Vous cherchez un profil data polyvalent ? N'hésitez pas à me contacter.
-            </p>
-            <div class="contact-links">
-                <a href="https://github.com/Sidi4PF" target="_blank">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/sidi-amadou-bocoum-046b691b6/" target="_blank">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="mailto:sidi.bocoum02@gmail.com">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
-                    sidi.bocoum02@gmail.com
-                </a>
-            </div>
-        </div>
-    </section>
+<!-- ══ STACK ══ -->
+<section class="sec wrap" id="stack">
+  <div class="sec-head rv">
+    <p class="eyebrow" data-fr="Stack" data-en="Stack">Stack</p>
+    <h2 data-fr="Outils que j'ai réellement mis en production" data-en="Tools I have actually shipped with">Outils que j'ai réellement mis en production</h2>
+    <p class="sec-note"
+       data-fr="En vert, ce que j'utilise le plus souvent et que je peux défendre en détail."
+       data-en="Highlighted in green: what I reach for most and can defend in detail.">
+      En vert, ce que j'utilise le plus souvent et que je peux défendre en détail.
+    </p>
+  </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Sidi Amadou Bocoum</p>
-    </footer>
+  <div class="skills rv">
+    <div class="sk">
+      <h3 data-fr="Langages" data-en="Languages">Langages</h3>
+      <div class="sk-tags"><span class="key">Python</span><span class="key">SQL</span><span>DAX</span><span>Bash</span></div>
+    </div>
+    <div class="sk">
+      <h3 data-fr="Traitement & streaming" data-en="Processing & streaming">Traitement &amp; streaming</h3>
+      <div class="sk-tags"><span class="key">PySpark</span><span class="key">Structured Streaming</span><span>Kafka / Redpanda</span><span>Apache Beam</span></div>
+    </div>
+    <div class="sk">
+      <h3 data-fr="Orchestration & modélisation" data-en="Orchestration & modelling">Orchestration &amp; modélisation</h3>
+      <div class="sk-tags"><span class="key">Dagster</span><span class="key">dbt Core</span><span>ELT</span><span data-fr="Modélisation dimensionnelle" data-en="Dimensional modelling">Modélisation dimensionnelle</span></div>
+    </div>
+    <div class="sk">
+      <h3 data-fr="Stockage & entrepôts" data-en="Storage & warehouses">Stockage &amp; entrepôts</h3>
+      <div class="sk-tags"><span class="key">BigQuery</span><span class="key">Snowflake</span><span class="key">DuckDB</span><span>Parquet</span><span>AWS S3</span></div>
+    </div>
+    <div class="sk">
+      <h3 data-fr="Cloud & infrastructure" data-en="Cloud & infrastructure">Cloud &amp; infrastructure</h3>
+      <div class="sk-tags"><span class="key">Docker</span><span class="key">Terraform</span><span>GCP</span><span>AWS</span><span>GitHub Actions</span><span>Linux</span></div>
+    </div>
+    <div class="sk">
+      <h3 data-fr="Restitution" data-en="Reporting">Restitution</h3>
+      <div class="sk-tags"><span class="key">Power BI</span><span>Looker Studio</span><span>Streamlit</span><span>Plotly</span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- SCROLL ANIMATION -->
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-    </script>
+<!-- ══ EDUCATION ══ -->
+<section class="sec wrap" id="edu">
+  <div class="sec-head rv">
+    <p class="eyebrow" data-fr="Formation" data-en="Education">Formation</p>
+    <h2 data-fr="Diplômes et certifications" data-en="Degrees and credentials">Diplômes et certifications</h2>
+  </div>
 
+  <div class="edu rv">
+    <div class="edu-item">
+      <div class="d">2022 — 2025</div>
+      <h3 data-fr="Diplôme d'ingénieur, Data Science" data-en="Engineering degree, Data Science">Diplôme d'ingénieur, Data Science</h3>
+      <div class="s">EFREI Paris, Villejuif</div>
+      <div class="x" data-fr="Data Engineering, Machine Learning, Big Data, Cloud Computing, SQL et NoSQL" data-en="Data Engineering, Machine Learning, Big Data, Cloud Computing, SQL and NoSQL">Data Engineering, Machine Learning, Big Data, Cloud Computing, SQL et NoSQL</div>
+    </div>
+    <div class="edu-item">
+      <div class="d" data-fr="Janv. — Mai 2023" data-en="Jan — May 2023">Janv. — Mai 2023</div>
+      <h3 data-fr="Semestre d'échange" data-en="Exchange semester">Semestre d'échange</h3>
+      <div class="s">Asia Pacific University, Kuala Lumpur</div>
+      <div class="x" data-fr="Réseaux, systèmes d'exploitation, programmation web avancée, architecture des ordinateurs" data-en="Networks, operating systems, advanced web programming, computer architecture">Réseaux, systèmes d'exploitation, programmation web avancée, architecture des ordinateurs</div>
+    </div>
+    <div class="edu-item">
+      <div class="d">2020 — 2022</div>
+      <h3 data-fr="Cycle préparatoire intégré" data-en="Integrated preparatory cycle">Cycle préparatoire intégré</h3>
+      <div class="s">EFREI Paris, Villejuif</div>
+      <div class="x" data-fr="Mathématiques, informatique, sciences de l'ingénieur" data-en="Mathematics, computer science, engineering sciences">Mathématiques, informatique, sciences de l'ingénieur</div>
+    </div>
+  </div>
+
+  <div class="creds rv">
+    <span class="cred">
+      <svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      Microsoft Azure Fundamentals AZ-900 <em>2024</em>
+    </span>
+    <span class="cred">
+      <svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      AWS Cloud Quest <em data-fr="badge" data-en="badge">badge</em>
+    </span>
+    <span class="cred">
+      <svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      <span data-fr="Français natif, anglais C1 (TOEIC 970)" data-en="Native French, English C1 (TOEIC 970)">Français natif, anglais C1 (TOEIC 970)</span>
+    </span>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="sec wrap contact" id="contact">
+  <div class="rv">
+    <p class="eyebrow" data-fr="Contact" data-en="Contact">Contact</p>
+    <h2 data-fr="Parlons de votre stack" data-en="Let's talk about your stack">Parlons de votre stack</h2>
+    <p class="sec-note"
+       data-fr="Je cherche un premier poste en data engineering, à Paris ou à l'international. Écrivez-moi, je réponds sous 24 heures."
+       data-en="I am looking for a first data engineering role, in Paris or internationally. Write to me, I reply within 24 hours.">
+      Je cherche un premier poste en data engineering, à Paris ou à l'international. Écrivez-moi, je réponds sous 24 heures.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:sidi.bocoum02@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+        sidi.bocoum02@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/sidi-amadou-bocoum-046b691b6/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/Sidi4PF" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Sidi Amadou Bocoum</span>
+  <span data-fr="Construit à la main. Pas de framework." data-en="Hand-built. No framework.">Construit à la main. Pas de framework.</span>
+</footer>
+
+<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-fr]');
+  var buttons = document.querySelectorAll('.lang button');
+
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    nodes.forEach(function (n) {
+      var v = n.getAttribute('data-' + lang);
+      if (v !== null) n.innerHTML = v;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.lang); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (!saved) saved = (navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en';
+  if (saved === 'en') apply('en');
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.rv').forEach(function (el, i) {
+    el.style.transitionDelay = Math.min(i, 3) * 60 + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
